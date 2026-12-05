@@ -1,8 +1,10 @@
 using KASHOP.BLL.Extenstions;
 using KASHOP.DAL.Extensions;
 using KASHOP.PL.Extenstions;
+using KASHOP.PL.Handlers;
 using KASHOP.PL.Utils;
 using Microsoft.Extensions.Options;
+using Serilog;
 
 namespace KASHOP.PL
 {
@@ -21,8 +23,15 @@ namespace KASHOP.PL
             builder.Services.AddLocalizationConfig();
             builder.Services.AddSeeders();
 
-
+            builder.Services.AddExceptionHandler<GlobalExceptionHandlers>();
+            builder.Services.AddProblemDetails();
+            builder.Host.UseSerilog((context, configuration) =>
+            {
+                configuration.ReadFrom.Configuration(context.Configuration);
+            });
             var app = builder.Build();
+            app.UseSerilogRequestLogging();
+            app.UseExceptionHandler();
 
             app.UseRequestLocalization(
                 app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
@@ -31,6 +40,13 @@ namespace KASHOP.PL
             {
                 app.MapOpenApi();
             }
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine("Processing request");
+                await next();
+                Console.WriteLine("Processing response");
+            });
 
             app.UseHttpsRedirection();
             app.UseAuthorization();

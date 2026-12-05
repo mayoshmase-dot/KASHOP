@@ -5,6 +5,7 @@ using KASHOP.DAL.Models;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace KASHOP.BLL.Settings
 {
@@ -15,9 +16,11 @@ namespace KASHOP.BLL.Settings
         private readonly ITokenService _tokenService;
         private readonly IEmailService _emailService;
         private readonly SignInManager<ApplictionUser> _signInManager;
+        private readonly ILogger<AuthService> _logger;
+
 
         public AuthService(UserManager<ApplictionUser> userManager, IConfiguration configuration , ITokenService tokenService,
-           SignInManager<ApplictionUser> signInManager, IEmailService emailService
+           SignInManager<ApplictionUser> signInManager, IEmailService emailService , ILogger<AuthService> logger
             )
         {
             _userManager = userManager;
@@ -25,6 +28,7 @@ namespace KASHOP.BLL.Settings
             _tokenService = tokenService;
             _emailService = emailService;
             _signInManager = signInManager;
+            _logger = logger;
         }
         public async Task<Result< bool >> RegisterAsync(RegisterRequest request)
         {
@@ -39,6 +43,7 @@ namespace KASHOP.BLL.Settings
             "<p>Please confirm your email by clicking the link below</p>" +
             $"<a href={link}>Confirm Email</a></div>");
             await _userManager.AddToRoleAsync(user, "User");
+            _logger.LogInformation("User {userId} registerd", user.Id);
             return Result<bool>.Success(true);
         }
 
@@ -46,8 +51,10 @@ namespace KASHOP.BLL.Settings
         {
             var user = await _userManager.FindByEmailAsync(request.Email);
             if (user is null)
+            {
+                _logger.LogWarning("login dfailed email not found {Email}", request.Email);
                 return Result<LoginResponses>.UnAuthorized(["invaid email or password"]);
-         
+            }
             var result = await _signInManager.CheckPasswordSignInAsync(user, request.Password, true);
             if (result.IsNotAllowed)
             {
