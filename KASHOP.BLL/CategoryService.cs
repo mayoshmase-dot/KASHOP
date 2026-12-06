@@ -10,14 +10,14 @@ namespace KASHOP.BLL
 {
     public class CategoryService : ICategoryService
     {
-        private readonly IGenericRepository<Category> _repo;
-        public CategoryService(IGenericRepository<Category> repo)
+        private readonly IUnitOfWork _unitOfWork;
+        public CategoryService(IUnitOfWork unitOfWork)
         {
-            _repo = repo;
+            _unitOfWork = unitOfWork;
         }
         public async Task<List<CategoryResponses>> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            var categories = await _repo.GetAsync(
+            var categories = await _unitOfWork.Categories.GetAsync(
                 includes: [c => c.Translations],
                 cancellationToken: cancellationToken);
 
@@ -26,7 +26,7 @@ namespace KASHOP.BLL
 
         public async Task<Result<CategoryResponses>> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
-            var category = await _repo.GetOneAsync(
+            var category = await _unitOfWork.Categories.GetOneAsync(
                 filter: c => c.Id == id,
                 includes: [c => c.Translations],
                 cancellationToken: cancellationToken
@@ -41,7 +41,7 @@ namespace KASHOP.BLL
             if(!AreTranslationsValid(request.Translations)) 
                 return Result<bool>.Validation(["Translations must include 'en' and 'ar' exactly once"]);
             var names = request.Translations.Select(x => x.Name.ToLower()).ToList();
-            var exisiting = await _repo.GetOneAsync(
+            var exisiting = await _unitOfWork.Categories.GetOneAsync(
                 filter: c => c.Translations.Any(x => names.Contains(x.Name.ToLower())),
                 cancellationToken: cancellationToken
                 );
@@ -49,14 +49,15 @@ namespace KASHOP.BLL
                 return Result<bool>.Conflict(["Category with this name already exists"]);
 
             var category = request.Adapt<Category>();
-            await _repo.CreateAsync(category , cancellationToken );
+            await _unitOfWork.Categories.CreateAsync(category , cancellationToken );
+            await _unitOfWork.SaveChangeAsync(cancellationToken);
             return Result<bool>.Success(true);
         }
         public async Task<Result<bool>> UpdateAsync(int Id, CategoryRequest request, CancellationToken cancellationToken = default)
         {
             if (!AreTranslationsValid(request.Translations))
                 return Result<bool>.Validation(["Translations must include 'en' and 'ar' exactly once"]);
-            var category = await _repo.GetOneAsync(
+            var category = await _unitOfWork.Categories.GetOneAsync(
               filter: c => c.Id == Id,
               includes: [c => c.Translations],
               tracked: true,
@@ -65,7 +66,7 @@ namespace KASHOP.BLL
             if (category is null)
                 return Result<bool>.NotFound(["Category Not Found"]);
             var names = request.Translations.Select(x => x.Name.ToLower()).ToList();
-            var dublicate = await _repo.GetOneAsync(
+            var dublicate = await _unitOfWork.Categories.GetOneAsync(
                c => c.Id != Id && c.Translations.Any(x => names.Contains(x.Name.ToLower())),
                 cancellationToken: cancellationToken
                 );
@@ -77,12 +78,13 @@ namespace KASHOP.BLL
                var existingTranslation = category.Translations.FirstOrDefault(t=>t.Language == translation.Language);
             existingTranslation.Name = translation.Name;
             }
-            await _repo.UpdateAsync(category, cancellationToken);
+             _unitOfWork.Categories.Update(category);
+            await _unitOfWork.SaveChangeAsync(cancellationToken);
             return Result<bool>.Success(true);
         }
         public async Task<Result<bool>> RemoveAsync(int id, CancellationToken cancellationToken = default)
         {
-            var category = await _repo.GetOneAsync(
+            var category = await _unitOfWork.Categories.GetOneAsync(
                 filter: c => c.Id == id,
                 includes: [c => c.Translations],
                 cancellationToken: cancellationToken);
@@ -90,14 +92,15 @@ namespace KASHOP.BLL
             if (category is null)
                 return Result<bool>.NotFound(["Category not found"]);
 
-            var hasProducts = await _repo.GetOneAsync(
+            var hasProducts = await _unitOfWork.Categories.GetOneAsync(
                 filter: c => c.Id == id && c.Products.Any(),
                 cancellationToken: cancellationToken);
 
             if (hasProducts is not null)
                 return Result<bool>.Conflict(["Can't delete a category that has products"]);
 
-            await _repo.RemoveAsync(category, cancellationToken);
+             _unitOfWork.Categories.Remove(category);
+            await _unitOfWork.SaveChangeAsync(cancellationToken);
             return Result<bool>.Success(true);
         }
         
