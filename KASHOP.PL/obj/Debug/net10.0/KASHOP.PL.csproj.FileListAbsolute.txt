@@ -168,11 +168,8 @@ C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHO
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\KASHOP.PL.sourcelink.json
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\Mapster.dll
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\Mapster.Core.dll
-C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\System.Security.Cryptography.Pkcs.dll
-C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\runtimes\win\lib\net10.0\System.Security.Cryptography.Pkcs.dll
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\KASHOP.PL.staticwebassets.runtime.json
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
@@ -203,3 +200,15 @@ C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHO
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\System.Text.Encodings.Web.dll
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\System.Text.Json.dll
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\runtimes\browser\lib\net10.0\System.Text.Encodings.Web.dll
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\bin\Debug\net10.0\KASHOP.PL.runtimeconfig.dev.json
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\jsmodules\jsmodules.build.manifest.json
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\scopedcss\scopedcss.cache
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\compressed\h29varpj0k-{0}-rjdcloqhyr-rjdcloqhyr.gz
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\compressed\yxtvnymq7v-{0}-7604g0iums-7604g0iums.gz
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\compressed\4uh2c7143d-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\compressed\3no8lg4rdj-{0}-s4lgjzma9z-s4lgjzma9z.gz

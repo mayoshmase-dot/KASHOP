@@ -11,11 +11,10 @@ namespace KASHOP.DAL.Data
         private readonly IHttpContextAccessor _httpContextAccessor;
         public DbSet<Category> Categories { get; set; }
         public DbSet<CategoryTranslation> CategoriesTranslation { get; set; }
-
         public DbSet<Product> Products { get; set; }
         public DbSet<ProductTranslation> ProductTranslation { get; set; }
-
         public DbSet<Brand> Brands { get; set; }
+        public DbSet<RefreshToken> RefreshToken {  get; set; }
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IHttpContextAccessor httpContextAccessor) : base(options)
         {
 

@@ -9,6 +9,8 @@ namespace KASHOP.DAL.Repositories
         private readonly ApplicationDbContext _context;
         private IGenericRepository<Category> _categories ;
         private IGenericRepository<Product> _products;
+        private IGenericRepository<RefreshToken> _refreshToken;
+
 
         public UnitOfWork(ApplicationDbContext context)
         {
@@ -43,6 +45,17 @@ namespace KASHOP.DAL.Repositories
             }
         }
 
+        public IGenericRepository<RefreshToken> refreshToken
+        {
+            get
+            {
+                if (_refreshToken is null)
+                {
+                    _refreshToken = new GenericRepository<RefreshToken>(_context);
+                }
+                return _refreshToken;
 
+            }
+        }
     }
 }

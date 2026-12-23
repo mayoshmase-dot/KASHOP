@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace KASHOP.BLL.Settings
@@ -37,12 +38,22 @@ namespace KASHOP.BLL.Settings
            issuer: _configuration["Jwt:Issuer"],
            audience: _configuration["Jwt:Audience"],
            claims: userClaims,
-           expires: DateTime.UtcNow.AddMinutes(double.Parse(_configuration["Jwt:DurationInMunites"]!)),
+           expires: DateTime.UtcNow.AddMinutes(int.Parse(_configuration["Jwt:DurationInMunites"])),
            signingCredentials: new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256)
        );
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
-        
+        public string GenerateRefreshToken()
+        {
+            var randomByes = RandomNumberGenerator.GetBytes(64);
+            return Convert.ToBase64String(randomByes);
+        }
+        public string HashToken (string token)
+        {
+            var tokenByes = Encoding.UTF8.GetBytes(token);
+            var hashByes = SHA256.HashData(tokenByes);
+            return Convert.ToHexString(hashByes);
+        }
     }
 }
