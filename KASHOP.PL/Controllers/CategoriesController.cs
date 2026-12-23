@@ -1,5 +1,6 @@
 ﻿using KASHOP.BLL;
 using KASHOP.DAL.DTO.Request;
+using KASHOP.PL.Authorization;
 using KASHOP.PL.Extenstions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,7 @@ namespace KASHOP.PL.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(Policy =AppPolicies.AdminOnly)]
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoryService _service;
