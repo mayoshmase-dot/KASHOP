@@ -1,8 +1,5 @@
 ﻿using KASHOP.BLL.Settings;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace KASHOP.BLL.Extenstions
 {
@@ -16,6 +13,7 @@ namespace KASHOP.BLL.Extenstions
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<ITokenService, TokenService>();
             services.AddTransient<IEmailService, EmailService>();
+            services.AddTransient<IUserManagementService, UserManagementService>();
             MapsterConfig.RegisterMappngs();
             return services;
         }

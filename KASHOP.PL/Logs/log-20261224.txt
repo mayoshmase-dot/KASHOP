@@ -1,0 +1,29 @@
+2026-12-24 01:54:52 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-24 01:54:54 [ERR] An exception occurred while iterating over the results of a query for context type 'KASHOP.DAL.Data.ApplicationDbContext'.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-24 01:54:54 [ERR] An exception occurred while iterating over the results of a query for context type 'KASHOP.DAL.Data.ApplicationDbContext'.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-24 01:54:54 [INF] Now listening on: https://localhost:7213
+2026-12-24 01:54:54 [INF] Now listening on: http://localhost:5200
+2026-12-24 01:54:54 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-24 01:54:54 [INF] Hosting environment: Development
+2026-12-24 01:54:54 [INF] Content root path: C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL
+2026-12-24 04:10:30 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-24 04:10:32 [FTL] Database seeding faild , application startup
+System.InvalidOperationException: Role PASSW@89546 does not exist.
+   at Microsoft.AspNetCore.Identity.EntityFrameworkCore.UserStore`10.AddToRoleAsync(TUser user, String normalizedRoleName, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Identity.UserManager`1.AddToRoleCoreAsync(TUser user, String role)
+   at Microsoft.AspNetCore.Identity.UserManager`1.AddToRoleAsync(TUser user, String role)
+   at KASHOP.PL.Utils.UserSeedData.CreateUserAsync(String Email, String FullName, String UserName, String Password, String Role) in C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\Utils\UserSeedData.cs:line 34
+   at KASHOP.PL.Utils.UserSeedData.DataSeed() in C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\Utils\UserSeedData.cs:line 21
+   at KASHOP.PL.Program.Main(String[] args) in C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\Program.cs:line 66

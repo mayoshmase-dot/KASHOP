@@ -212,3 +212,4 @@ C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHO
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\compressed\yxtvnymq7v-{0}-7604g0iums-7604g0iums.gz
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\compressed\4uh2c7143d-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\compressed\3no8lg4rdj-{0}-s4lgjzma9z-s4lgjzma9z.gz
+C:\Users\Administrator\OneDrive\المستندات\Full stack\Back End\api\KASHOP\KASHOP.PL\obj\Debug\net10.0\KASHOP.PL.sourcelink.json

@@ -13,7 +13,7 @@ namespace KASHOP.PL
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
+            
             builder.Services.AddControllers();
             builder.Services.AddOpenApi();
 
@@ -31,8 +31,9 @@ namespace KASHOP.PL
             });
             var app = builder.Build();
             app.UseSerilogRequestLogging();
-            app.UseExceptionHandler();
 
+            app.UseExceptionHandler();
+            app.UseAuthentication();
             app.UseRequestLocalization(
                 app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
 
@@ -55,13 +56,22 @@ namespace KASHOP.PL
 
             using (var scope = app.Services.CreateScope())
             {
-                var seeders = scope.ServiceProvider.GetServices<ISeedData>();    
-
-                foreach (var seeder in seeders)
+                var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+                try
                 {
-                    await seeder.DataSeed();
+                    var seeders = scope.ServiceProvider.GetServices<ISeedData>();
+
+                    foreach (var seeder in seeders)
+                    {
+                        await seeder.DataSeed();
+                    }
                 }
-            }
+                catch (Exception ex)
+                {
+                    logger.LogCritical(ex, "Database seeding faild , application startup");
+                    throw;
+                }
+                }
             app.Run();
         }
     }

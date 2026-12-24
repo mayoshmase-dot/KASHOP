@@ -1,10 +1,7 @@
-﻿using KASHOP.BLL;
-using KASHOP.BLL.Common;
-using KASHOP.BLL.Settings;
+﻿using KASHOP.BLL.Settings;
 using KASHOP.DAL.DTO.Request;
 using KASHOP.DAL.DTO.Responses;
 using KASHOP.PL.Extenstions;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KASHOP.PL.Controllers
@@ -37,7 +34,6 @@ namespace KASHOP.PL.Controllers
 
             setRefreshTokenCookies(tokens.RefreshToken,tokens.RefreshTokenExpiresAt);
             return Ok(new LoginResponses { Token = tokens.AccessToken });
-            return result.IsSuccess ? Ok() : result.ToErrorResponse();
         }
 
         [HttpGet("confirm-email")]
